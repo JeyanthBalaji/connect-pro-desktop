@@ -1,0 +1,74 @@
+{
+  "name": "connect-pro-desktop",
+  "version": "1.0.0",
+  "description": "Connect Pro — AI-powered IT support desktop client by KRUV Tech",
+  "main": "main.js",
+  "author": {
+    "name": "KRUV Tech",
+    "email": "admin@kruvtech.in"
+  },
+  "license": "Proprietary",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win",
+    "publish": "electron-builder --publish always"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.9",
+    "electron-log": "^5.2.4"
+  },
+  "build": {
+    "appId": "com.kruvtech.connectpro",
+    "productName": "Connect Pro",
+    "copyright": "Copyright © 2026 KRUV Tech",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "build/icon.ico",
+      "build/icon.png",
+      "package.json"
+    ],
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "JeyanthBalaji",
+        "repo": "connect-pro-desktop",
+        "releaseType": "release"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "ConnectPro-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Connect Pro",
+      "menuCategory": "KRUV Tech",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}
